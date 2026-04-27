@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Element Scraper Uploader",
+  "version": "1.0.0",
+  "description": "按分钟或每日指定时间抓取页面元素并上传到你的服务器。",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Scraper 设置",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>配置抓取规则</title>
+    <style>
+      body { font-family: sans-serif; margin: 16px; max-width: 700px; }
+      label { display: block; margin-top: 10px; font-weight: 600; }
+      input, select { width: 100%; margin-top: 4px; padding: 6px; box-sizing: border-box; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      button { margin-top: 16px; padding: 8px 16px; }
+      #status { margin-top: 10px; }
+      code { background: #f1f1f1; padding: 2px 4px; }
+    </style>
+  </head>
+  <body>
+    <h2>自动抓取并上传设置</h2>
+
+    <label>目标网址 URL</label>
+    <input id="targetUrl" placeholder="https://example.com" />
+
+    <label>CSS Selector</label>
+    <input id="cssSelector" placeholder="#price / .title / h1" />
+
+    <label>调度方式</label>
+    <select id="scheduleMode">
+      <option value="everyMinute">每分钟</option>
+      <option value="dailyAt">每天固定时间</option>
+    </select>
+
+    <div class="row">
+      <div>
+        <label>每天几点（0-23）</label>
+        <input id="dailyHour" type="number" min="0" max="23" />
+      </div>
+      <div>
+        <label>每天几分（0-59）</label>
+        <input id="dailyMinute" type="number" min="0" max="59" />
+      </div>
+    </div>
+
+    <label>上传地址 uploadUrl（你自己的 API）</label>
+    <input id="uploadUrl" placeholder="https://your-server.com/api/ingest" />
+
+    <label>上传 Token（可选，Bearer）</label>
+    <input id="uploadToken" placeholder="secret-token" />
+
+    <label>时区标记（仅随数据上报）</label>
+    <input id="timezone" placeholder="Asia/Shanghai" />
+
+    <button id="save">保存配置</button>
+    <div id="status"></div>
+
+    <p>
+      你可以在另一台电脑打开你的服务端页面查看最新数据。服务端示例请看
+      <code>server/index.js</code>。
+    </p>
+
+    <script src="options.js" type="module"></script>
+  </body>
+</html>
